@@ -1,2 +1,2 @@
 @echo off
-powershell -ExecutionPolicy Bypass -File D:\edge0\EdgeChatApp.ps1
+powershell -ExecutionPolicy Bypass -File "%~dp0EdgeChatApp.ps1"

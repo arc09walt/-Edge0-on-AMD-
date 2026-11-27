@@ -1,0 +1,2 @@
+@echo off
+powershell -ExecutionPolicy Bypass -Command "$base = '%~dp0'; $shell = New-Object -ComObject WScript.Shell; $link = $shell.CreateShortcut($env:USERPROFILE + '\Desktop\Edge0-145B on AMD.lnk'); $link.TargetPath = $base + 'Start-Edge0.cmd'; $link.WorkingDirectory = $base; $link.IconLocation = $base + 'edge0-app.ico'; $link.Description = 'Wake the Edge0-145B brain on the RX 6800 and open its chat.'; $link.Save(); Write-Host 'Shortcut planted on the Desktop: Edge0-145B on AMD'"

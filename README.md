@@ -19,18 +19,53 @@ SYSTEM REQUIREMENTS
 - Windows 11
 - AMD Radeon RX 6800, 16 GB (gfx1030)
 - 64 GB system RAM
-- Edge0-145B model (Edge0/Edge0-145B-q3k) at D:\Edge0-145B-q3k
-- Edge0 engine, HIP build, at D:\edge0\engine-hip
-- Strata server at D:\edge0\edge0-strata
+- Visual Studio 2022 Build Tools (to build the engine)
+- Python 3.12 (for the server)
+- About 110 GB free disk
+
+THE LAYOUT
+The whole project lives in ONE folder: D:\edge0-amd-interface
+
+  edge0\            Edge0's own repo, cloned here. The engine is
+                    built inside it; the server runs from
+                    edge0\edge0-strata.
+  Edge0-145B-q3k\   The model, fetched here.
+  (the files below sit at the top of the folder)
+
+If your folder lives somewhere else, one file names the address:
+edge0-145b-hip.json. Update its paths to your home - it is the
+only file that needs it. The launchers and the icon script find
+themselves wherever the folder sits.
+
+THE ROAD (in order)
+1. Make the folder: D:\edge0-amd-interface
+2. Fetch the model into it:
+     hf download Edge0/Edge0-145B-q3k --local-dir D:\edge0-amd-interface\Edge0-145B-q3k
+3. Clone Edge0's repo into it as the edge0 folder:
+     git clone https://github.com/Edge0-AI/Edge0 D:\edge0-amd-interface\edge0
+4. Build the engine. In edge0\edge0-strata, set
+   STRATA_HIP_ARCHS=gfx1030 and STRATA_NO_VISION=1, then run
+   tools\hip\build_windows.bat. Unpack the dist zip it produces
+   to edge0\engine-hip.
+5. Give the server its own Python: in edge0\edge0-strata, make a
+   Python 3.12 venv named .venv and install the server
+   requirements into it.
+6. Drop this package's files at the top of the folder, and copy
+   edge0-145b-hip.json into edge0\edge0-strata as well - the
+   server reads it from there.
+7. Run MAKE-ICON.cmd once. It plants the Desktop shortcut.
+8. Press the shortcut. The brain wakes hidden and the chat
+   opens. To put the brain down, run Stop-Edge0.cmd - closing
+   the chat window does not stop it.
 
 FILES
-- Start-Edge0.cmd    The launcher. Starts the server hidden if the
-                     brain is asleep, waits until it answers, then
-                     opens the chat in its own app window.
-- Stop-Edge0.cmd     Puts the brain down. Closing the chat window
-                     does not stop it.
-- make-shortcut.cmd  Runs the shortcut maker.
-  make-shortcut.ps1  Plants the Desktop shortcut wearing the icon.
+- MAKE-ICON.cmd      THE ICON SCRIPT. Run it once: it plants the
+                     Desktop shortcut wearing the app icon.
+- Start-Edge0.cmd    The launcher. Starts the server hidden if
+                     the brain is asleep, waits until it
+                     answers, then opens the chat in its own
+                     app window.
+- Stop-Edge0.cmd     Puts the brain down.
 - EdgeChat.cmd       Opens the chat app the brain itself wrote.
   EdgeChatApp.ps1
 - edge0-145b-hip.json  The engine config for the AMD road
