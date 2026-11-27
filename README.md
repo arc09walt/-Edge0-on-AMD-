@@ -1,3 +1,4 @@
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e9c8d279-1c29-4d29-9257-27cc84a601d7" />
 Edge0-145B on AMD
 
 A one-press app that wakes the Edge0-145B brain on an AMD Radeon
